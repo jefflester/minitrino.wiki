@@ -1,0 +1,83 @@
+# Environment Variables and Configuration
+
+## Overview
+
+- [Environment Variables and Configuration](#environment-variables-and-configuration)
+  - [Overview](#overview)
+  - [Command Line Options](#command-line-options)
+  - [Shell Environment Variables](#shell-environment-variables)
+  - [`minitrino.cfg` File](#minitrinocfg-file)
+  - [`minitrino.env` File](#minitrinoenv-file)
+  - [Text Editor](#text-editor)
+
+Environment variables and configuration are sourced through the following
+(listed in the order of precedence):
+
+- Command line options (`minitrino -e ...`)
+- Shell environment variables
+- Variables set in `minitrino.cfg`
+- Variables set in the library's `minitrino.env` file
+
+## Command Line Options
+
+Environment variables can be passed to any Minitrino command with the `--env` /
+`-e` options:
+
+```sh
+minitrino -e STARBURST_VER=427-e provision
+minitrino -e LIC_PATH=~/starburstdata.license -e STARBURST_VER=429-e provision
+```
+
+These variables have the highest precedence and will override all other
+variables.
+
+## Shell Environment Variables
+
+The following shell environment variables are picked up by the CLI:
+
+- `LIB_PATH`
+- `STARBURST_VER`
+- `TEXT_EDITOR`
+- `LIC_PATH`
+
+All other shell variables are ignored.
+
+## `minitrino.cfg` File
+
+The following represents the default configuration file:
+
+```cfg
+[config]
+# defaults to ~/.minitrino/lib
+LIB_PATH=
+
+STARBURST_VER=
+TEXT_EDITOR=
+LIC_PATH=
+```
+
+This file can be directly edited by running:
+
+```sh
+minitrino config
+```
+
+## `minitrino.env` File
+
+The library's `minitrino.env` file defines image tags used by modules. To change
+image tags, the file can be directly edited, or the variables can be overridden
+by either (1) setting them in `minitrino.cfg` or (2) passing them to the
+Minitrino command with the `-e` option, e.g.:
+
+```sh
+minitrino -e POSTGRES_VER=12 provision -m postgres
+```
+
+## Text Editor
+
+This is mainly used for `minitrino config`. Common values are `vi`, `nano`, and
+`code`.
+
+```txt
+TEXT_EDITOR=code
+```
