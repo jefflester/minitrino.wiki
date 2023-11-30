@@ -9,6 +9,7 @@
   - [Developer Installation](#developer-installation)
   - [Upgrades](#upgrades)
   - [Using Colima and Other Docker Contexts](#using-colima-and-other-docker-contexts)
+  - [MacOS Users](#macos-users)
 
 ## Requirements
 
@@ -68,3 +69,13 @@ e.g.:
 ```sh
 echo 'export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"' >> ~/.bash_profile
 ```
+
+## MacOS Users
+
+The latest MacOS releases allow users to use [built-in virtualization
+frameworks](https://docs.docker.com/desktop/settings/mac/) that ship with Docker
+Desktop. To get the most out of the available modules, it is recommended to run
+Minitrino on the latest MacOS with a virtualization framework enabled.
+
+Without a virtualization framework, some images will fail to run on ARM64 Macs,
+such as the SQL Server and DB2 images.
