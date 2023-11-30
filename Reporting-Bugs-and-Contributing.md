@@ -26,7 +26,7 @@ workflows
 overview](https://github.com/jefflester/minitrino/wiki/GitHub-Workflows).
 
 If your contribution modifies or adds modules to the library, you must add
-[module
+[library
 tests](https://github.com/jefflester/minitrino/wiki/CLI-and-Library-Tests#library-tests)
 for all affected modules.
 
