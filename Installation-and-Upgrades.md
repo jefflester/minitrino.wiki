@@ -78,4 +78,4 @@ Desktop. To get the most out of the available modules, it is recommended to run
 Minitrino on the latest MacOS with a virtualization framework enabled.
 
 Without a virtualization framework, some images will fail to run on ARM64 Macs,
-such as the SQL Server and DB2 images.
+such as the SQL Server and Db2 images.
