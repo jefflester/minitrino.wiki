@@ -46,8 +46,8 @@ lib/
 └── version
 ```
 
-The `image` directory contains the Dockerfile and related source code to build
-an image ideal for local testing.
+The `image` directory contains the Dockerfile and related source code to build a
+Starburst image ideal for local testing.
 
 ## Quick Start
 
