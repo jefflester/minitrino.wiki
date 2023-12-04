@@ -11,7 +11,7 @@
   - [Text Editor](#text-editor)
 
 Environment variables and configuration are sourced through the following
-(listed in the order of precedence):
+(**listed in the order of precedence**):
 
 - Command line options (`minitrino -e ...`)
 - Shell environment variables
@@ -28,7 +28,7 @@ minitrino -e STARBURST_VER=427-e provision
 minitrino -e LIC_PATH=~/starburstdata.license -e STARBURST_VER=429-e provision
 ```
 
-These variables have the highest precedence and will override all other
+These variables have the highest order of precedence and will override all other
 variables.
 
 ## Shell Environment Variables
@@ -64,10 +64,33 @@ minitrino config
 
 ## `minitrino.env` File
 
-The library's `minitrino.env` file defines image tags used by modules. To change
-image tags, the file can be directly edited, or the variables can be overridden
-by either (1) setting them in `minitrino.cfg` or (2) passing them to the
-Minitrino command with the `-e` option, e.g.:
+The library's `minitrino.env` file defines image tags used by modules. Here is
+an example of the file's contents:
+
+```txt
+COMPOSE_PROJECT_NAME=minitrino
+
+ELASTICSEARCH_VER=8.11.0
+HMS_VER=3.1.3
+MYSQL_VER=8
+POSTGRES_VER=11
+STARBURST_VER=423-e.6
+```
+
+Based on the `.env` file above, this Docker Compose snippet would register `11`
+for `${POSTGRES_VER}`
+
+```yaml
+version: '3.8'
+services:
+
+  postgres:
+    image: postgres:${POSTGRES_VER}
+```
+
+To change image tags, the `.env` file can be directly edited, or the variables
+can be overridden by either (1) setting them in `minitrino.cfg` or (2) passing
+them to the Minitrino command with the `-e` option, e.g.:
 
 ```sh
 minitrino -e POSTGRES_VER=12 provision -m postgres

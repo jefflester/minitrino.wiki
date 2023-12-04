@@ -9,18 +9,29 @@ limit the Trino deployment to a single coordinator container.
 - [Workflow Examples](#workflow-examples)
   - [Overview](#overview)
   - [CLI Examples](#cli-examples)
+    - [Run Commands in Verbose Mode](#run-commands-in-verbose-mode)
     - [Provision an Environment](#provision-an-environment)
     - [Modify Files in a Running Container](#modify-files-in-a-running-container)
+    - [Access the Trino CLI](#access-the-trino-cli)
     - [Shut Down an Environment](#shut-down-an-environment)
     - [Remove Minitrino Resources](#remove-minitrino-resources)
     - [Snapshot a Customized Module](#snapshot-a-customized-module)
-    - [Point to a License File for Enterprise Modules](#point-to-a-license-file-for-enterprise-modules)
+    - [Point to a Starburst License File for Enterprise Modules](#point-to-a-starburst-license-file-for-enterprise-modules)
   - [Modify the Trino `config.properties` and `jvm.config` Files](#modify-the-trino-configproperties-and-jvmconfig-files)
-    - [Method One: Environment Variables](#method-one-environment-variables)
+    - [Method One: Docker Compose Environment Variables](#method-one-docker-compose-environment-variables)
     - [Method Two: Bootstrap Scripts](#method-two-bootstrap-scripts)
   - [Bootstrap Scripts](#bootstrap-scripts)
 
 ## CLI Examples
+
+### Run Commands in Verbose Mode
+
+It is recommended to run the majority of Minitrino commands in verbose mode. To
+do so, simple add the `-v` option to any command:
+
+```sh
+minitrino -v ...
+```
 
 ### Provision an Environment
 
@@ -64,6 +75,15 @@ exit
 docker restart trino
 ```
 
+Restarting the container allows Trino to ingest the configuration change.
+
+### Access the Trino CLI
+
+```sh
+docker exec -it trino bash 
+trino-cli --debug --user admin --execute "SELECT * FROM tpch.tiny.customer LIMIT 10"
+```
+
 ### Shut Down an Environment
 
 ```sh
@@ -76,7 +96,19 @@ To skip graceful shutdown and stop all containers immediately, run:
 minitrino down --sig-kill
 ```
 
+The default behavior of the `down` command removes containers. To stop the
+containers instead of removing them, run:
+
+```sh
+minitrino down --keep
+```
+
 ### Remove Minitrino Resources
+
+Minitrino creates volumes and pulls/builds various images to support each
+module. All resources are labeled with project-specific metadata, so all
+`remove` commands will target Docker resources specifically tied to Minitrino
+modules.
 
 Remove all Minitrino images:
 
@@ -108,9 +140,9 @@ minitrino remove --volumes \
 
 ### Snapshot a Customized Module
 
-Users designing and customizing their own modules can persist them with the
-`snapshot` command. For example, if a user modifies the `hive` module, they can
-persist their changes by running:
+Users designing and customizing their own modules can persist them for later
+usage with the `snapshot` command. For example, if a user modifies the `hive`
+module, they can persist their changes by running:
 
 ```sh
 minitrino snapshot --name ${SNAPSHOT_NAME} -m hive
@@ -120,18 +152,42 @@ By default, the snapshot file is placed in
 `${LIB_PATH}/${SNAPSHOT_NAME}.tar.gz`. The snapshot can be saved to a different
 directory by passing the `--directory` option to the `snapshot` command.
 
-### Point to a License File for Enterprise Modules
+### Point to a Starburst License File for Enterprise Modules
+
+Pass an environment variable directly to the command:
 
 ```sh
 minitrino -e LIC_PATH=/path/to/starburstdata.license provision -m insights
 ```
 
+Export the environment variable to the shell:
+
+```sh
+export LIC_PATH=/path/to/starburstdata.license
+minitrino provision -m insights
+```
+
+Add the variable to the `minitrino.cfg` file:
+
+```sh
+minitrino config
+
+# Edit the config file
+[config]
+LIC_PATH=~/work/license/starburstdata.license
+
+minitrino provision -m insights
+```
+
+More information about environment variables [can be found
+here](https://github.com/jefflester/minitrino/wiki/Environment-Variables-and-Config).
+
 ## Modify the Trino `config.properties` and `jvm.config` Files
 
-Many modules may change the Trino container's `config.properties` and
-`jvm.config` files. There are two supported ways to modify these files.
+Many modules may change the Trino's `config.properties` and `jvm.config` files.
+There are two supported ways to modify these files.
 
-### Method One: Environment Variables
+### Method One: Docker Compose Environment Variables
 
 Minitrino has special support for two Trino-specific environment variables:
 `CONFIG_PROPERTIES` and `JVM_CONFIG`. Below is an example of setting these
@@ -157,18 +213,17 @@ with a [bootstrap script](#bootstrap-scripts).
 ## Bootstrap Scripts
 
 Minitrino supports container bootstrap scripts. These scripts **do not replace**
-the entrypoint (or default command) for a given container. The script is copied
-from the Minitrino library to the container, executed, and then removed from the
+the entrypoint (or default command) for a container. The script is copied from
+the Minitrino library to the container, executed, and then removed from the
 container. Containers are restarted after each bootstrap script execution.
 
 If a bootstrap script has already executed in a container, Minitrino will not
 re-execute the bootstrap script *unless the contents of the script have
-changed*. The is useful after running `minitrino down --keep` (which does not
-remove unnamed container volumes), so that the subsequent `provision` command
-will not re-execute the same bootstrap script(s).
+changed*. The is useful after running `minitrino down --keep`––this way, the
+subsequent `provision` command will not re-execute the same bootstrap script(s).
 
-If a bootstrap script is updated, it is recommended to destroy and re-provision
-the Minitrino environment.
+In general, if a bootstrap script is updated, it is recommended to destroy and
+re-provision the Minitrino environment.
 
 To add a bootstrap script, add a `resources/bootstrap/` directory in any given
 module, create a shell script, and then reference the script name in the Compose

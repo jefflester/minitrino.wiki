@@ -48,8 +48,10 @@ lib/
 └── version
 ```
 
-The `image` directory contains the Dockerfile and related source code to build a
-Starburst image ideal for local testing.
+The [`image`
+directory](https://github.com/jefflester/minitrino/tree/master/src/lib/image)
+contains the Dockerfile and related source code to build a Starburst image ideal
+for local testing.
 
 ## Quick Start
 

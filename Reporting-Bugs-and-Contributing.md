@@ -15,9 +15,9 @@ issue](https://github.com/jefflester/minitrino/issues). Issues should:
 Contributors have two options:
 
 1. Fork the repository, then make a PR to merge your changes
-2. If you have been added as a repo contributor, you can go with the method
-   above or you can create a feature branch, then submit a PR for that feature
-   branch when it is ready to be merged.
+2. If you have been added as a repository contributor, you can go with the
+   method above or you can create a feature branch, then submit a PR for that
+   feature branch when it is ready to be merged.
 
 In either case, please provide a comprehensive description of your changes with
 the PR. PRs will never be merged directly to `master`; they are merged into a

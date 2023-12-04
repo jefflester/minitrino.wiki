@@ -38,7 +38,8 @@ and test packages. If you encounter errors during installation, try running
 `sudo -H ./install.sh -v`.
 
 Using this installation method, the `LIB_PATH` variable will point to
-`${REPO_DIRECTORY}/src/lib/`.
+`${REPO_DIRECTORY}/src/lib/`. To test local changes, edit the code and then
+recompile the packages by running the `install.sh` script again.
 
 ## Upgrades
 
@@ -62,7 +63,7 @@ prior to running this command in order to persist your local changes.
 
 ## Using Colima and Other Docker Contexts
 
-For users not operating on the default Docker Desktop context, the `DOCKER_HOST`
+For users operating on a non-default Docker Desktop context, the `DOCKER_HOST`
 environment variable can be used to point to the desired context's `.sock` file,
 e.g.:
 

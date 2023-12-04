@@ -7,14 +7,15 @@
   - `docker logs ${CONTAINER_NAME}`: Print the logs for a given container to the
     terminal
   - `docker ps`: Show all running Docker containers and associated statistics
-  - `docker inspect ${CONTAINER_NAME}` to see various details about a container
+  - `docker inspect ${CONTAINER_NAME}` to see detailed about a container
 - If you experience issues with a library module, check that that module is
   structured correctly according to the [module
   tutorial](https://github.com/jefflester/minitrino/wiki/Build-a-Module), and
   ensure the library and the CLI versions match (check with `minitrino
   version`).
 - Sometimes, a lingering named volume can cause problems (i.e. a stale Hive
-  metastore database volume from a previous module deployment), so you can run:
+  metastore database volume from a previous module deployment). To rule this
+  out, run:
   - `minitrino down`
   - `minitrino -v remove --volumes` to remove **all** existing Minitrino
     volumes. Alternatively, run `minitrino -v remove --volumes --label <your
