@@ -35,7 +35,11 @@ the release branch as its target. This allows for the main test runners to have
 access to an updated Minitrino library reflective of the current state of the
 release branch.
 
-Upon completion of either the library or CLI test workflows, the
-`branch-release.yml` workflow is triggered. This workflow creates a release and
-tag matching the name of the release branch. If release notes have not yet been
-added, the workflow will fail and the release/tag will not be published.
+## Merging a PR into `master`
+
+Upon completion of the code tests and the merging of a feature branch PR into
+`master`, the `release.yml` workflow is triggered. This workflow:
+
+- Creates a release with the name of the PR branch
+- Publishes the release and sets it as the latest
+- Builds the CLI package and publishes it to PyPi
