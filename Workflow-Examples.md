@@ -8,6 +8,10 @@ limit the Trino deployment to a single coordinator container.
 
 - [Workflow Examples](#workflow-examples)
   - [Overview](#overview)
+  - [Module Documentation](#module-documentation)
+    - [Administration Modules](#administration-modules)
+    - [Catalog Modules](#catalog-modules)
+    - [Security Modules](#security-modules)
   - [CLI Examples](#cli-examples)
     - [Run Commands in Verbose Mode](#run-commands-in-verbose-mode)
     - [Provision an Environment](#provision-an-environment)
@@ -21,6 +25,38 @@ limit the Trino deployment to a single coordinator container.
     - [Method One: Docker Compose Environment Variables](#method-one-docker-compose-environment-variables)
     - [Method Two: Bootstrap Scripts](#method-two-bootstrap-scripts)
   - [Bootstrap Scripts](#bootstrap-scripts)
+
+## Module Documentation
+
+Each module has a `readme` associated with it. The list below points to the
+`readme` files for each module.
+
+### Administration Modules
+
+- [`cache-service`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/cache-service/readme.md)
+- [`data-products`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/data-products/readme.md)
+- [`file-group-provider`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/file-group-provider/readme.md)
+- [`insights`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/insights/readme.md)
+
+### Catalog Modules
+
+- [`db2`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/db2/readme.md)
+- [`delta-lake`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/delta-lake/readme.md)
+- [`elasticsearch`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/elasticsearch/readme.md)
+- [`hive`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/hive/readme.md)
+- [`iceberg`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/iceberg/readme.md)
+- [`mysql`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/mysql/readme.md)
+- [`postgres`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/postgres/readme.md)
+- [`sqlserver`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/sqlserver/readme.md)
+
+### Security Modules
+
+- [`biac`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/biac/readme.md)
+- [`file-access-control`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/file-access-control/readme.md)
+- [`ldap`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/ldap/readme.md)
+- [`oauth2`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/oauth2/readme.md)
+- [`password-file`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/password-file/readme.md)
+- [`tls`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/tls/readme.md)
 
 ## CLI Examples
 
