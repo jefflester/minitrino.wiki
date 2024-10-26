@@ -29,13 +29,25 @@ minitrino -v lib-install
 ```
 
 Using this installation method, the `LIB_PATH` variable will point to
-`~/.minitrino/lib/`.
+`~/.minitrino/lib/`, the directory where the `lib-install` command placed all
+library files.
 
 ## Developer Installation
 
 In the project's root directory, run `./install.sh` to install the Minitrino CLI
 and test packages. If you encounter errors during installation, try running
 `sudo -H ./install.sh -v`.
+
+**Note**: If you encounter dependency version conflicts, consider using a
+virtual environment to isolate the installation. To set up a virtual
+environment, run:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Then, re-run `install.sh`.
 
 Using this installation method, the `LIB_PATH` variable will point to
 `${REPO_DIRECTORY}/src/lib/`. To test local changes, edit the code and then
