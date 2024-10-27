@@ -10,6 +10,7 @@
   - [Upgrades](#upgrades)
   - [Using Colima and Other Docker Contexts](#using-colima-and-other-docker-contexts)
   - [MacOS Users](#macos-users)
+  - [A Note on Module Compatibility](#a-note-on-module-compatibility)
 
 ## Requirements
 
@@ -92,3 +93,18 @@ Minitrino on the latest MacOS with a virtualization framework enabled.
 
 Without a virtualization framework, some images will fail to run on ARM64 Macs,
 such as the SQL Server and Db2 images.
+
+## A Note on Module Compatibility
+
+For any given Minitrino release, all modules are tested and verified to work
+with the default Starburst (Trino) version. This version is specified in the
+`src/lib/minitrino.env`
+[file](https://github.com/jefflester/minitrino/blob/master/src/lib/minitrino.env)
+via the `STARBURST_VER` variable. Consequently, modules are not guaranteed to
+work on older or newer versions due to configuration incompatibilities or
+outdated, dependent services (like a minimum server version for a data source,
+e.g. MySQL). If you run into issues with a module on an older or newer Starburst
+version, you may edit the module source to work with the version you're
+attempting to deploy. See the [module building
+wiki](https://github.com/jefflester/minitrino/wiki/Build-a-Module) for
+instructions on creating/editing modules.
