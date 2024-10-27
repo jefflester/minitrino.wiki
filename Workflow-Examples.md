@@ -1,8 +1,8 @@
 # Workflow Examples
 
-Minitrino is best suited for local Trino development and testing. This project
-is not intended for usage on a large scale, and is intentionally designed to
-limit the Trino deployment to a single coordinator container.
+Minitrino is best suited for local Trino development and testing. It can deploy
+both single-node (coordinator-only) and multi-node clusters (coordinator +
+worker(s)).
 
 ## Overview
 
@@ -15,6 +15,7 @@ limit the Trino deployment to a single coordinator container.
   - [CLI Examples](#cli-examples)
     - [Run Commands in Verbose Mode](#run-commands-in-verbose-mode)
     - [Provision an Environment](#provision-an-environment)
+    - [Worker Provisioning Overview](#worker-provisioning-overview)
     - [Modify Files in a Running Container](#modify-files-in-a-running-container)
     - [Access the Trino CLI](#access-the-trino-cli)
     - [Shut Down an Environment](#shut-down-an-environment)
@@ -78,6 +79,12 @@ version](https://docs.starburst.io/latest/release.html):
 minitrino -v -e STARBURST_VER=${VER} provision -m postgres
 ```
 
+Provision a standalone cluster with two worker nodes:
+
+```sh
+minitrino -v provision --workers 2
+```
+
 Provision the `iceberg` and `oauth2` modules:
 
 ```sh
@@ -94,24 +101,49 @@ All environments expose the Starburst service on `localhost:8080`, meaning you
 can visit the web UI directly, or you can connect external clients, such as
 DBeaver, to the `localhost` service.
 
-The `trino` container can be directly accessed via:
+The `trino` coordinator container can be directly accessed via:
 
 ```sh
 docker exec -it trino bash 
 ```
+
+### Worker Provisioning Overview
+
+When you provision an environment with one or more workers, the following events
+take place:
+
+- The coordinator container is deployed and any relevant bootstrap scripts are
+  executed inside of it
+- The coordinator is restarted
+- Once the coordinator is up, the worker containers are deployed, and the
+  coordinator's `/etc/starburst/` directory is compressed, copied, and extracted
+  to all of the worker containers.
+- The workers' `config.properties` files are overwritten with basic
+  configurations for connectivity to the coordinator.
+
+This ensures that any distributed files, such as catalog files, are placed on
+every container in the cluster. It also ensures that coordinator-specific
+configurations do not remain on the workers.
 
 ### Modify Files in a Running Container
 
 You can modify files inside a running container. For example:
 
 ```sh
+# Update coordinator logging settings
 docker exec -it trino bash 
 echo "io.trino=DEBUG" >> /etc/starburst/log.properties
 exit
 docker restart trino
+
+# Update worker logging settings
+docker exec -it trino-worker-1 bash 
+echo "io.trino=DEBUG" >> /etc/starburst/log.properties
+exit
+docker restart trino-worker-1
 ```
 
-Restarting the container allows Trino to ingest the configuration change.
+Restarting the container allows Trino to register the configuration change.
 
 ### Access the Trino CLI
 
@@ -146,7 +178,7 @@ module. All resources are labeled with project-specific metadata, so all
 `remove` commands will target Docker resources specifically tied to Minitrino
 modules.
 
-Remove all Minitrino images:
+Remove all Minitrino-labeled images:
 
 ```sh
 minitrino remove --images
@@ -161,7 +193,7 @@ minitrino remove --images \
 
 Where `${MODULE_TYPE}` is one of: `admin`, `catalog`, `security`.
 
-Remove all Minitrino volumes:
+Remove all Minitrino-labeled volumes:
 
 ```sh
 minitrino remove --volumes
@@ -212,6 +244,7 @@ minitrino config
 [config]
 LIC_PATH=~/work/license/starburstdata.license
 
+# Enterprise modules now automatically receive the license file
 minitrino provision -m insights
 ```
 

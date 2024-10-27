@@ -14,7 +14,7 @@
 
 ## Requirements
 
-- Docker Desktop >= 3.5
+- Docker Desktop >= 4
 - Python >= 3.8
 - Pip
 - Linux / MacOS
