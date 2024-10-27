@@ -64,7 +64,7 @@ Each module has a `readme` associated with it. The list below points to the
 ### Run Commands in Verbose Mode
 
 It is recommended to run the majority of Minitrino commands in verbose mode. To
-do so, simple add the `-v` option to any command:
+do so, simply add the `-v` option to any command:
 
 ```sh
 minitrino -v ...
