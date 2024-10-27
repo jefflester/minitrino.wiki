@@ -113,8 +113,8 @@ When you provision an environment with one or more workers, the following events
 take place:
 
 - The coordinator container is deployed and any relevant bootstrap scripts are
-  executed inside of it
-- The coordinator is restarted
+  executed inside of it.
+- The coordinator is restarted.
 - Once the coordinator is up, the worker containers are deployed, and the
   coordinator's `/etc/starburst/` directory is compressed, copied, and extracted
   to all of the worker containers.
