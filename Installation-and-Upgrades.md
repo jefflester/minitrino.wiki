@@ -8,15 +8,14 @@
   - [Normal Installation](#normal-installation)
   - [Developer Installation](#developer-installation)
   - [Upgrades](#upgrades)
-  - [Using Colima and Other Docker Contexts](#using-colima-and-other-docker-contexts)
+  - [Using Non-Default Docker Contexts](#using-non-default-docker-contexts)
   - [MacOS Users](#macos-users)
   - [A Note on Module Compatibility](#a-note-on-module-compatibility)
 
 ## Requirements
 
-- Docker Desktop >= 4
-- Python >= 3.8
-- Pip
+- Docker
+- Python & Pip
 - Linux / MacOS
 
 ## Normal Installation
@@ -74,15 +73,30 @@ in the current library. If you have customized modules or snapshot files in
 `lib/snapshots/`, make sure to take a backup of the `~/.minitrino/lib` directory
 prior to running this command in order to persist your local changes.
 
-## Using Colima and Other Docker Contexts
+## Using Non-Default Docker Contexts
 
-For users operating on a non-default Docker Desktop context, the `DOCKER_HOST`
-environment variable can be used to point to the desired context's `.sock` file,
-e.g.:
+Users operating on a non-default Docker Desktop context, e.g. Colima or
+OrbStack, can set the desired context via:
+
+```sh
+docker context set <context>
+```
+
+To see available contexts:
+
+```sh
+docker context ls
+```
+
+The `DOCKER_HOST` environment variable can be used to point to the desired
+context's `.sock` file as well, e.g.:
 
 ```sh
 echo 'export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"' >> ~/.bash_profile
 ```
+
+Setting this environment variable overrides any context that's set using `docker
+context set`.
 
 ## MacOS Users
 
