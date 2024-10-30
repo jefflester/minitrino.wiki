@@ -16,7 +16,7 @@ Tests](https://github.com/jefflester/minitrino/actions/workflows/lib-tests.yml/b
 [![Trino
 Slack](https://img.shields.io/static/v1?logo=slack&logoColor=959DA5&label=Slack&labelColor=333a41&message=join%20conversation&color=3AC358)](https://trinodb.io/slack.html)
 
-## Why Starburst?
+## Why Starburst for the Base Image?
 
 Starburst offers an enterprise version of Trino called [Starburst Enterprise
 Platform](https://docs.starburst.io/latest/index.html) (SEP), and SEP images are
@@ -31,9 +31,9 @@ distribution, and those plugins are free to be used without any licensing.
 
 ### Community: Accessible Entry Point
 
-Community: Trino can be complicated, especially for beginners. This tool
-provides a way for them to quickly grasp the fundamentals at little or no cost
-(e.g. no cloud expenses) and with a lower time commitment.
+Trino can be complicated, especially for beginners. This tool provides a way for
+them to quickly grasp the fundamentals at little or no cost (e.g. no cloud
+expenses) and with a lower time commitment.
 
 ### Community: Growing User Base
 
