@@ -79,7 +79,7 @@ Users operating on a non-default Docker Desktop context, e.g. Colima or
 OrbStack, can set the desired context via:
 
 ```sh
-docker context set <context>
+docker context use <context>
 ```
 
 To see available contexts:
