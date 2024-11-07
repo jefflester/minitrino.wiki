@@ -88,15 +88,24 @@ To see available contexts:
 docker context ls
 ```
 
-The `DOCKER_HOST` environment variable can be used to point to the desired
-context's `.sock` file as well, e.g.:
+Alternatively, the `DOCKER_HOST` environment variable can be used to point to
+the desired context's `.sock` file as well, e.g.:
 
 ```sh
+# Permanently set at OS (shell) level
 echo 'export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"' >> ~/.bash_profile
+source ~/.bash_profile
+
+# Set for current shell session
+export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
+minitrino -v provision ...
+
+# Pass into the command
+minitrino -v -e DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock" provision ...
 ```
 
 Setting this environment variable overrides any context that's set using `docker
-context set`.
+context use`.
 
 ## MacOS Users
 
