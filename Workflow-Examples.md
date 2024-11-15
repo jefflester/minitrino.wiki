@@ -24,7 +24,8 @@ worker(s)).
     - [Point to a Starburst License File for Enterprise Modules](#point-to-a-starburst-license-file-for-enterprise-modules)
   - [Modify the Trino `config.properties` and `jvm.config` Files](#modify-the-trino-configproperties-and-jvmconfig-files)
     - [Method One: Docker Compose Environment Variables](#method-one-docker-compose-environment-variables)
-    - [Method Two: Bootstrap Scripts](#method-two-bootstrap-scripts)
+    - [Method Two: Environment Variables](#method-two-environment-variables)
+    - [Method Three: Bootstrap Scripts](#method-three-bootstrap-scripts)
   - [Bootstrap Scripts](#bootstrap-scripts)
 
 ## Module Documentation
@@ -46,7 +47,9 @@ Each module has a `readme` associated with it. The list below points to the
 - [`elasticsearch`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/elasticsearch/readme.md)
 - [`hive`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/hive/readme.md)
 - [`iceberg`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/iceberg/readme.md)
+- [`mariadb`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/mariadb/readme.md)
 - [`mysql`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/mysql/readme.md)
+- [`pinot`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/pinot/readme.md)
 - [`postgres`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/postgres/readme.md)
 - [`sqlserver`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/sqlserver/readme.md)
 
@@ -274,10 +277,44 @@ trino:
       -Xlog:gc:/var/log/sep-gc-%t.log:time:filecount=10
 ```
 
-### Method Two: Bootstrap Scripts
+### Method Two: Environment Variables
 
-The `config.properties` and `jvm.config` files can also be modified directly
-with a [bootstrap script](#bootstrap-scripts).
+Environment variables can be exported prior to executing a `provision` command:
+
+```sh
+export CONFIG_PROPERTIES=$'query.max-stage-count=85\ndiscovery.uri=http://trino:8080'
+export JVM_CONFIG=$'-Xmx2G\n-Xms1G'
+
+minitrino -v provision
+```
+
+Note that multiple configs can be separated with a newline, though `$'...'`
+syntax must be used, as it allows you to include escape sequences like `\n` that
+are interpreted as actual newlines.
+
+As an alternative to using `export` to set environment variables, they can also
+be passed directly to the `provision` command:
+
+```sh
+minitrino -v \
+  --env CONFIG_PROPERTIES=$'query.max-stage-count=85\ndiscovery.uri=http://trino:8080' \
+  --env JVM_CONFIG=$'-Xmx2G\n-Xms1G' \
+  provision
+```
+
+Single configs are simpler and do not require `$'...'` syntax:
+
+```sh
+minitrino -v \
+  --env CONFIG_PROPERTIES='query.max-stage-count=85' \
+  --env JVM_CONFIG='-Xmx2G' \
+  provision
+```
+
+### Method Three: Bootstrap Scripts
+
+The `config.properties` and `jvm.config` files can be modified directly with a
+module [bootstrap script](#bootstrap-scripts).
 
 ## Bootstrap Scripts
 
