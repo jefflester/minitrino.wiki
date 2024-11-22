@@ -7,6 +7,7 @@ Postgres service.
 
 - [Build a Module (Tutorial)](#build-a-module-tutorial)
   - [Overview](#overview)
+  - [Library Overview](#library-overview)
   - [Create the Module Directory](#create-the-module-directory)
   - [Add Trino Resources](#add-trino-resources)
   - [Add the Docker Compose YAML](#add-the-docker-compose-yaml)
@@ -19,9 +20,39 @@ Postgres service.
     - [Minitrino Docker Labels](#minitrino-docker-labels)
   - [Test the New Catalog](#test-the-new-catalog)
 
+## Library Overview
+
+Understanding the shape and functionality of the library will help conceptualize
+how modules are built.
+
+Minitrino's library is built around Docker Compose files and utilizes Docker's
+ability to [extend Compose
+files](https://docs.docker.com/compose/extends/#multiple-compose-files). The
+`trino` container is defined in the `docker-compose.yaml` file at the library
+root, and all nested module Compose files reference the root
+`docker-compose.yaml` file.
+
+The library structure:
+
+```txt
+lib/
+├── docker-compose.yaml
+├── image
+│   ├── Dockerfile
+│   └── src
+├── minitrino.env
+├── modules
+│   ├── admin
+│   ├── catalog
+│   ├── resources
+│   └── security
+├── snapshots
+└── version
+```
+
 ## Create the Module Directory
 
-Create the module's directory in the `lib/modules/catalog/` directory:
+To start, create the module's directory in the `lib/modules/catalog/` directory:
 
 ```sh
 mkdir lib/modules/catalog/my-postgres/
