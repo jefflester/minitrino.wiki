@@ -35,6 +35,9 @@ variables.
 
 The following shell environment variables are picked up by the CLI:
 
+- `CONFIG_PROPERTIES`
+- `DOCKER_HOST`
+- `JVM_CONFIG`
 - `LIB_PATH`
 - `STARBURST_VER`
 - `TEXT_EDITOR`
