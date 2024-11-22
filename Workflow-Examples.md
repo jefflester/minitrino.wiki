@@ -39,9 +39,13 @@ Each module has a `readme` associated with it. The list below points to the
 - [`data-products`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/data-products/readme.md)
 - [`file-group-provider`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/file-group-provider/readme.md)
 - [`insights`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/insights/readme.md)
+- [`mysql-event-listener`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/mysql-event-listener/readme.md)
+- [`resource-groups`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/resource-groups/readme.md)
+- [`session-property-manager`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/session-property-manager/readme.md)
 
 ### Catalog Modules
 
+- [`clickhouse`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/clickhouse/readme.md)
 - [`db2`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/db2/readme.md)
 - [`delta-lake`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/delta-lake/readme.md)
 - [`elasticsearch`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/elasticsearch/readme.md)

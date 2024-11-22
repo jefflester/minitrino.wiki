@@ -10,9 +10,9 @@ locally.
 [![PyPI
 version](https://badge.fury.io/py/minitrino.svg)](https://badge.fury.io/py/minitrino)
 ![CLI
-Tests](https://github.com/jefflester/minitrino/actions/workflows/cli-tests.yml/badge.svg)
+Tests](https://github.com/jefflester/minitrino/actions/workflows/cli-tests.yaml/badge.svg)
 ![Library
-Tests](https://github.com/jefflester/minitrino/actions/workflows/lib-tests.yml/badge.svg)
+Tests](https://github.com/jefflester/minitrino/actions/workflows/lib-tests.yaml/badge.svg)
 [![Trino
 Slack](https://img.shields.io/static/v1?logo=slack&logoColor=959DA5&label=Slack&labelColor=333a41&message=join%20conversation&color=3AC358)](https://trinodb.io/slack.html)
 
@@ -51,22 +51,18 @@ Minitrino's library is built around Docker Compose files and utilizes Docker's
 ability to [extend Compose
 files](https://docs.docker.com/compose/extends/#multiple-compose-files).
 
-The Starburst Trino container is defined in the `docker-compose.yml` file at the
-library root, and all other containers look up in the directory tree to
+The Starburst Trino container is defined in the `docker-compose.yaml` file at
+the library root, and all other containers look up in the directory tree to
 reference the parent Trino container.
 
 The library structure:
 
 ```txt
 lib/
-├── docker-compose.yml
+├── docker-compose.yaml
 ├── image
 │   ├── Dockerfile
 │   └── src
-│       ├── etc
-│       │   └── starburst
-│       │       └── catalog
-│       └── scripts
 ├── minitrino.env
 ├── modules
 │   ├── admin

@@ -6,11 +6,12 @@
   - [Overview](#overview)
   - [Requirements](#requirements)
   - [Normal Installation](#normal-installation)
-  - [Developer Installation](#developer-installation)
   - [Upgrades](#upgrades)
   - [Using Non-Default Docker Contexts](#using-non-default-docker-contexts)
   - [MacOS Users](#macos-users)
   - [A Note on Module Compatibility](#a-note-on-module-compatibility)
+  - [Developer Installation](#developer-installation)
+    - [Pre-Commit Hooks](#pre-commit-hooks)
 
 ## Requirements
 
@@ -31,27 +32,6 @@ minitrino -v lib-install
 Using this installation method, the `LIB_PATH` variable will point to
 `~/.minitrino/lib/`, the directory where the `lib-install` command placed all
 library files.
-
-## Developer Installation
-
-In the project's root directory, run `./install.sh` to install the Minitrino CLI
-and test packages. If you encounter errors during installation, try running
-`sudo -H ./install.sh -v`.
-
-**Note**: If you encounter dependency version conflicts, consider using a
-virtual environment to isolate the installation. To set up a virtual
-environment, run:
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Then, re-run `install.sh`.
-
-Using this installation method, the `LIB_PATH` variable will point to
-`${REPO_DIRECTORY}/src/lib/`. To test local changes, edit the code and then
-recompile the packages by running the `install.sh` script again.
 
 ## Upgrades
 
@@ -131,3 +111,43 @@ version, you may edit the module source to work with the version you're
 attempting to deploy. See the [module building
 wiki](https://github.com/jefflester/minitrino/wiki/Build-a-Module) for
 instructions on creating/editing modules.
+
+## Developer Installation
+
+In the project's root directory, run `./install.sh` to install the Minitrino CLI
+and test packages. If you encounter errors during installation, try running
+`/install.sh -v` for verbose output.
+
+Using this installation method, the `LIB_PATH` variable will point to
+`${REPO_DIRECTORY}/src/lib/`. To test local changes, edit the code and then
+recompile the packages by running the `install.sh` script again.
+
+**Note**: If you encounter dependency version conflicts, consider using a
+virtual environment to isolate the installation. To set up a virtual
+environment, run:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Then, re-run `install.sh`.
+
+### Pre-Commit Hooks
+
+Before committing, install the `pre-commit` package and install the hooks from
+the repository root:
+
+```sh
+pip install pre-commit
+pre-commit install
+pre-commit autoupdate
+```
+
+The hooks lint Python, YAML, and JSON files.
+
+To lint all files in the repository, run:
+
+```sh
+pre-commit run --all-files --verbose
+```

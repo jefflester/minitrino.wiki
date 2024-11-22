@@ -30,10 +30,10 @@ cd lib/modules/catalog/my-postgres/
 
 ## Add Trino Resources
 
-All resources for a module go inside of a `resources/` directory within the
-module. Inside this directory, place Trino-specific resources into a `trino/`
-directory, then mount the resources to the Trino container defined in the root
-`docker-compose.yml` file.
+All resources for a module go inside of the `resources/` directory within the
+module's directory (`lib/modules/${type}/${module}/`). Inside this directory,
+place Trino-specific resources into a `trino/` directory, then mount the
+resources to the Trino container defined in the root `docker-compose.yaml` file.
 
 ```sh
 mkdir -p resources/trino/
@@ -53,8 +53,7 @@ EOF"
 -----
 
 **Note**: Passwords in default modules tend to be `trinoRocks15`. For
-consistency throughout the library, it is recommended to use this as the
-password of choice.
+consistency throughout the library, it is recommended to use this password.
 
 -----
 
@@ -63,13 +62,13 @@ password of choice.
 In `lib/modules/catalog/my-postgres/`, add a Docker Compose file:
 
 ```sh
-touch my-postgres.yml
+touch my-postgres.yaml
 ```
 
-Note the naming convention: `my-postgres.yml`. Giving the same root name of
+Note the naming convention: `my-postgres.yaml`. Giving the same root name of
 "my-postgres" to both the parent directory `my-postgres/` and to the Docker
-Compose file `my-postgres.yml` will allow Minitrino to find the new catalog
-module.
+Compose file `my-postgres.yaml` will allow the CLI to find the new module's
+Compose file.
 
 Next, add an environment file for the Postgres container. Non-Trino resources
 should go into their own directory, so create one for Postgres:
@@ -102,15 +101,16 @@ In `lib/modules/catalog/my-postgres/`, add a `metadata.json` file:
 ```sh
 bash -c 'cat << EOF > metadata.json
 {
-  "description": "Creates a Postgres catalog using the standard Postgres connector.",
+  "description": "Example Postgres catalog module",
   "incompatibleModules": [],
   "dependentModules": [],
+  "versions": [],
   "enterprise": false
 }
 EOF'
 ```
 
-The keys in `metadata.json` are defined as follows:
+`metadata.json` key descriptions:
 
 - `description`: describes the module.
 - `incompatibleModules`: restricts certain modules from being provisioned
@@ -119,14 +119,22 @@ is incompatible with all other modules.
 - `dependentModules`: specifies which modules must be provisioned alongside the
 target. Dependent modules will be automatically provisioned with the `provision`
 command.
+- `versions`: enforces version requirements. The first value indicates the
+  minimum version, and the second value indicates the last version. If no second
+  value is present, it is assumed that all versions >= the minimum version are
+  supported. Example: `{"versions": [413, 465]}`, `{"versions": [429]}`
 - `enterprise`: requires a Starburst license file (`starburstdata.license`).
 
-The metadata file information can be exposed via the `modules` command.
+The metadata can be exposed via the `modules` command.
+
+```sh
+minitrino modules -m ${module}
+```
 
 ## Add a Readme File
 
-This step is not required for personal development, but it is required to commit
-a module to the repository.
+This step is not required for personal development, but it is required prior to
+merging modules into the master branch.
 
 In `lib/modules/catalog/my-postgres/`, add a `readme.md` file:
 
@@ -144,7 +152,7 @@ The resulting directory tree should look like this (from the
 ```sh
 my-postgres
 ├── metadata.json
-├── my-postgres.yml
+├── my-postgres.yaml
 ├── readme.md
 └── resources
     ├── postgres
@@ -155,15 +163,17 @@ my-postgres
 
 ## Configure the Docker Compose YAML File
 
-We will now define the `my-postgres.yml` Docker Compose file:
+We will now define the `my-postgres.yaml` Docker Compose file:
 
 ```yaml
 version: '3.8'
 services:
 
+  # Note: /etc/starburst is exposed as ${ETC} to make 
+  # volume definitions slightly shorter in length
   trino:
     volumes:
-      - ./modules/catalog/my-postgres/resources/trino/postgres.properties:/etc/starburst/catalog/postgres.properties
+      - ./modules/catalog/my-postgres/resources/trino/postgres.properties:${ETC}/catalog/postgres.properties
 
   postgres:
     image: postgres:${POSTGRES_VER}
@@ -173,7 +183,6 @@ services:
     labels:
       - com.starburst.tests=minitrino
       - com.starburst.tests.module.my-postgres=catalog-my-postgres
-
 ```
 
 ## Important Implementation Details: Paths and Labels
@@ -181,29 +190,32 @@ services:
 ### Path References for Volumes and Build Contexts
 
 Volumes mounted in Docker Compose files *are not relative to the Compose file
-itself*, they are relative to the base `docker-compose.yml` file in the library
-root. This is because the CLI extends Compose files, meaning that all path
-references in child Compose files need to be relative to the positioning of the
-parent Compose file.
+itself*, they are relative to the base `docker-compose.yaml` file in the
+library's root directory. This is because the CLI extends Compose files, meaning
+that all path references in child Compose files need to be relative to the
+positioning of the parent Compose file.
 
 Additional information can be found about extending Compose files in the [Docker
 docs](https://docs.docker.com/compose/extends/#multiple-compose-files).
 
 ### Minitrino Docker Labels
 
-All Minitrino Docker Compose files use project-specific labels. This associates
-all created Docker objects to Minitrino and allows the CLI to target those
-resources when executing commands.
+All Minitrino Docker Compose files use labels. The labels associate containers,
+volumes, and images with Minitrino and allow the CLI to target those objects
+when executing commands.
 
-Applying labels to the Trino container is typically unnecessary since they are
-already applied in the parent Compose file **unless** the module is an extension
-of the Trino container itself (i.e. the `biac` module). Labels should always be
-applied to the following objects:
+Applying labels to the Trino container is only necessary when `trino` is the
+only service defined in the Compose file. The [`biac`
+module](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/security/biac/biac.yaml)
+is an example of this.
+
+Labels should always be applied to the following objects:
 
 - Containers
 - Named volumes
-- Images built from a Dockerfile (see the library's root `docker-compose.yml`
-  file for an example)
+- Images built from a Dockerfile (similar to how it's defined in the [root
+  `docker-compose.yaml`
+  file](https://github.com/jefflester/minitrino/blob/master/src/lib/docker-compose.yaml))
 
 Labels should be defined in pairs of two. The naming convention is:
 
@@ -215,13 +227,15 @@ Labels should be defined in pairs of two. The naming convention is:
     necessary
 
 In Compose files where multiple containers are defined, all containers should be
-labeled with the same label sets (see the `hive` module for an example).
+labeled with the same label sets (as seen in the [`hive`
+module's](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/hive/hive.yaml)
+Compose file).
 
 -----
 
-**Note**: A named volume is defined explicitly in the Compose file, and these
-should always have label sets applied to them. Below is an example of the
-Compose file we just created with a named volume.
+**Note**: A named volume is defined in a separate block within the Compose file,
+and they should have labels applied to them. Below is an example of the Compose
+file we created with a named volume added.
 
 -----
 
@@ -249,16 +263,6 @@ volumes:
       - com.starburst.tests.module.my-postgres=catalog-my-postgres
 ```
 
------
-
-**Note**: Certain modules will only extend the parent Trino container and do not
-actually define any new services/containers. See the `biac` module for an
-example of this. For these modules, the only label requirement is to add the
-module-specific label to the Trino container in the relevant
-`docker-compose.yml` file.
-
------
-
 ## Test the New Catalog
 
 Provision the new catalog with the CLI:
@@ -272,5 +276,6 @@ Open a shell session in the `trino` container and run some tests:
 ```sh
 docker exec -it trino bash 
 trino-cli
-trino> show catalogs;
+
+trino> SHOW CATALOGS;
 ```

@@ -11,7 +11,7 @@ A release branch is any branch whose name matches the following regex:
 ```
 
 When a branch with this naming convention is created, the
-`update-version-files.yml` workflow is triggered. This workflow updates three
+`update-version-files.yaml` workflow is triggered. This workflow updates three
 version references in three separate files to match the name of the new release
 branch, then commits the changes to the new branch:
 
@@ -19,21 +19,29 @@ branch, then commits the changes to the new branch:
 - `src/lib/version`
 - `src/cli/setup.py`
 
-Be sure to run `git pull` after this workflow completes to ensure your local
-branch is in line with the remote branch.
+Developers must run `git pull` after this workflow completes to ensure the local
+branch remains in sync with the remote branch.
+
+```sh
+git checkout -B 3.0.0
+git push --set-upstream origin 3.0.0
+
+# Wait a few seconds for the workflow to run
+git pull
+```
 
 ## PR from Release Branch
 
 When a PR is created from a release branch and targets `master`, the following
 workflows are triggered:
 
-- `lib-tests.yml`
-- `cli-tests.yml`
-- `test-release.yml`
+- `lib-tests.yaml`
+- `cli-tests.yaml`
+- `test-release.yaml`
 
 The first two workflows automate the tests described in [testing
 overview](https://github.com/jefflester/minitrino/wiki/CLI-and-Library-Tests).
-The `test-release.yml` workflow creates a draft release and tag (`0.0.0`) with
+The `test-release.yaml` workflow creates a draft release and tag (`0.0.0`) with
 the release branch as its target. This allows for the testing suite to have
 access to an updated Minitrino library reflective of the current state of the
 release branch.
@@ -41,7 +49,7 @@ release branch.
 ## Merging a PR into `master`
 
 Upon completion of the code tests and the merging of a feature branch PR into
-`master`, the `release.yml` workflow is triggered. This workflow:
+`master`, the `release.yaml` workflow is triggered. This workflow:
 
 - Creates a release whose name matches the name of the PR branch (e.g. `3.0.0`)
 - Publishes the release and marks it as `latest`

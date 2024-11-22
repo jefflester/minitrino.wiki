@@ -75,6 +75,7 @@ HMS_VER=3.1.3
 MYSQL_VER=8
 POSTGRES_VER=11
 STARBURST_VER=423-e.6
+...
 ```
 
 Based on the `.env` file above, this Docker Compose snippet would register `11`
@@ -90,10 +91,10 @@ services:
 
 To change image tags, the `.env` file can be directly edited, or the variables
 can be overridden by either (1) setting them in `minitrino.cfg` or (2) passing
-them to the Minitrino command with the `-e` option, e.g.:
+them to the CLI with the `-e` option, e.g.:
 
 ```sh
-minitrino -e POSTGRES_VER=12 provision -m postgres
+minitrino -e POSTGRES_VER=15 provision -m postgres
 ```
 
 ## Text Editor
@@ -102,5 +103,5 @@ This is mainly used for `minitrino config`. Common values are `vi`, `nano`, and
 `code`.
 
 ```txt
-TEXT_EDITOR=code
+TEXT_EDITOR=vi
 ```
