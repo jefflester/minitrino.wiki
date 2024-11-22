@@ -2,19 +2,19 @@
 
 Minitrino is ideal for local Trino development and testing, as it can deploy
 both single-node and multi-node Trino clusters on-demand, along with a multitude
-of varying technologies, any combination of which can be easily chosen by the
-user:
+of technologies, any combination of which can be easily provisioned by the user.
+Along with a local Trino cluster, Minitrino can provision:
 
 - **Pre-configured plugins**: Authenticators, access control plugins, resource
   managers, UIs
 - **Data sources**: Data sources for Trino connectors to connect to through
   pre-configured catalogs
 - **Related services**: Local object storage and metadata managers to support
-  various, localized data lake platforms (Hive, Delta, Iceberg, etc.)
+  various, localized big data platforms (Hive, Delta, Iceberg, etc.)
 
-All of this can be deployed with minimal to no configuration requirements.
-
-This guide will cover some of the workflows that this tool is best suited for.
+All of this can be deployed with minimal to no configuration requirements. This
+guide lists all of Minitrino's modules as well as some of the workflows that
+this tool is best suited for.
 
 ## Overview
 
