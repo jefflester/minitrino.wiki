@@ -1,20 +1,7 @@
 # Workflow Examples
 
-Minitrino is ideal for local Trino development and testing, as it can deploy
-both single-node and multi-node Trino clusters on-demand, along with a multitude
-of technologies, any combination of which can be easily provisioned by the user.
-Along with a local Trino cluster, Minitrino can provision:
-
-- **Pre-configured plugins**: Authenticators, access control plugins, resource
-  managers, UIs
-- **Data sources**: Data sources for Trino connectors to connect to through
-  pre-configured catalogs
-- **Related services**: Local object storage and metadata managers to support
-  various, localized big data platforms (Hive, Delta, Iceberg, etc.)
-
-All of this can be deployed with minimal to no configuration requirements. This
-guide lists all of Minitrino's modules as well as some of the workflows that
-this tool is best suited for.
+This guide lists all of Minitrino's modules as well as some of the workflows
+that the tool is best suited for.
 
 ## Overview
 
@@ -25,8 +12,10 @@ this tool is best suited for.
     - [Catalog Modules](#catalog-modules)
     - [Security Modules](#security-modules)
   - [CLI Examples](#cli-examples)
+    - [Choosing a Starburst Version](#choosing-a-starburst-version)
     - [Run Commands in Verbose Mode](#run-commands-in-verbose-mode)
     - [Provision an Environment](#provision-an-environment)
+    - [Access the UI](#access-the-ui)
     - [Worker Provisioning Overview](#worker-provisioning-overview)
     - [Modify Files in a Running Container](#modify-files-in-a-running-container)
     - [Access the Trino CLI](#access-the-trino-cli)
@@ -80,6 +69,25 @@ Each module has a `readme` associated with it. The list below points to the
 
 ## CLI Examples
 
+### Choosing a Starburst Version
+
+Each Minitrino release uses a default Starburst version, specified in
+`lib/minitrino.env` via the `STARBURST_VER` variable. Unless overridden by an
+environment variable, this is the version that will be used for all `provision`
+commands.
+
+Starburst Enterprise (SEP) releases are based on Trino releases. So, SEP release
+`400-e` directly maps to Trino release `400`. To clearly demonstrate the
+relationship, here are few more examples:
+
+- SEP `413-e.9` -> Trino `413`
+- SEP `446-e` -> Trino `446`
+- SEP `453-e.4` -> Trino `453`
+- SEP `460-e` -> Trino `460`
+
+Nearly all Trino plugins are exposed in SEP, so anything documented in the Trino
+docs should be configurable in the related SEP image.
+
 ### Run Commands in Verbose Mode
 
 It is recommended to run the majority of Minitrino commands in verbose mode. To
@@ -91,30 +99,57 @@ minitrino -v ...
 
 ### Provision an Environment
 
-Provision the `postgres` module with a specific [SEP
+When a certain `STARBURST_VER` is deployed for the first time, Minitrino must
+first build the image. This typically takes ~ 5 minutes depending on the quality
+of your network. Once a given `STARBURST_VER` is built, it will be reused for
+all future commands specifying the same version.
+
+Provision a single-node cluster using the default SEP version:
+
+```sh
+minitrino -v provision
+```
+
+Provision a multi-node cluster with two worker nodes:
+
+```sh
+minitrino -v provision --workers 2
+```
+
+Provision the `postgres` catalog module with a specific [SEP
 version](https://docs.starburst.io/latest/release.html):
 
 ```sh
 minitrino -v -e STARBURST_VER=${VER} provision -m postgres
 ```
 
-Provision a standalone cluster with two worker nodes:
+Provision the `hive` catalog module with two worker nodes:
 
 ```sh
-minitrino -v provision --workers 2
+minitrino -v provision -m hive --workers 2
 ```
 
-Provision the `iceberg` and `oauth2` modules:
+Append the running Hive environment with the `iceberg` module and downsize to
+one worker (the `hive` module will be included automatically):
 
 ```sh
-minitrino -v provision -m postgres -m oauth2
+minitrino -v provision -m iceberg --workers 1
 ```
 
-Append the running environment with the `hive` module:
+Provision Trino with password authentication, which will include the `tls`
+module as a dependency and expose the service on `https://localhost:8443`:
 
 ```sh
-minitrino -v provision -m postgres -m oauth2 -m hive
+minitrino -v provision -m password-file
 ```
+
+Provision multiple password authenticators in tandem:
+
+```sh
+minitrino -v provision -m ldap -m password-file
+```
+
+### Access the UI
 
 All environments expose the Starburst service on `localhost:8080`, meaning you
 can visit the web UI directly, or you can connect external clients, such as

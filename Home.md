@@ -7,6 +7,20 @@
 A command line tool that makes it easy to run modular Trino environments
 locally.
 
+Minitrino is ideal for local Trino development and testing, as it can deploy
+both single-node and multi-node Trino clusters on-demand, along with a multitude
+of technologies, any combination of which can be easily provisioned by the user.
+Along with a local Trino cluster, Minitrino can provision:
+
+- **Pre-configured plugins**: Authenticators, access control plugins, resource
+  managers, and UIs.
+- **Data sources**: Data sources for Trino connectors to connect to through
+  pre-configured catalogs.
+- **Related services**: Local object storage and metadata managers to support
+  various, localized big data platforms (Hive, Delta, Iceberg, etc.).
+
+All of this can be deployed with minimal to no configuration requirements.
+
 [![PyPI
 version](https://badge.fury.io/py/minitrino.svg)](https://badge.fury.io/py/minitrino)
 ![CLI
