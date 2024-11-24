@@ -14,6 +14,7 @@ that the tool is best suited for.
   - [CLI Examples](#cli-examples)
     - [Choosing a Starburst Version](#choosing-a-starburst-version)
     - [Run Commands in Verbose Mode](#run-commands-in-verbose-mode)
+    - [List Modules](#list-modules)
     - [Provision an Environment](#provision-an-environment)
     - [Access the UI](#access-the-ui)
     - [Worker Provisioning Overview](#worker-provisioning-overview)
@@ -95,6 +96,42 @@ do so, simply add the `-v` option to any command:
 
 ```sh
 minitrino -v ...
+```
+
+### List Modules
+
+To see which modules exist (without needing to reference this wiki), make use of
+the `modules` command.
+
+List all modules:
+
+```sh
+minitrino modules
+```
+
+List all modules of a given type (one of `admin`, `catalog`, `security`):
+
+```sh
+minitrino modules --type admin 
+minitrino modules --type catalog 
+minitrino modules --type security 
+```
+
+The `--json` option can be used to dump all metadata tied to a module(s), such
+as the module's directory, its Docker Compose file location, and a JSON
+representation of the entire Docker Compose file.
+
+Using `jq`, the command can be manipulated to show many different groupings of
+information.
+
+```sh
+minitrino modules -m ldap --json
+
+# Return the module directory
+minitrino modules -m ${module} --json | jq .${module}.module_dir
+
+# Return the module's Compose file in JSON format
+minitrino modules -m ${module} --json | jq .${module}.yaml_dict
 ```
 
 ### Provision an Environment
