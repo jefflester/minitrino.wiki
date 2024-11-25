@@ -22,7 +22,7 @@ Along with a local Trino cluster, Minitrino can provision:
 All of this can be deployed with minimal to no configuration requirements.
 
 [![PyPI
-version](https://badge.fury.io/py/minitrino.svg)](https://badge.fury.io/py/minitrino)
+version](https://img.shields.io/pypi/v/minitrino)](https://pypi.org/project/minitrino/)
 ![CLI
 Tests](https://github.com/jefflester/minitrino/actions/workflows/cli-tests.yaml/badge.svg)
 ![Library
