@@ -130,7 +130,7 @@ minitrino modules -m ldap --json
 # Return the module directory
 minitrino modules -m ${module} --json | jq .${module}.module_dir
 
-# Return the module's Compose file in JSON format
+# Return the module's Compose file location
 minitrino modules -m ${module} --json | jq .${module}.yaml_dict
 ```
 
