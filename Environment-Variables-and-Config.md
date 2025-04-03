@@ -85,7 +85,6 @@ Based on the `.env` file above, this Docker Compose snippet would register `11`
 for `${POSTGRES_VER}`
 
 ```yaml
-version: '3.8'
 services:
 
   postgres:

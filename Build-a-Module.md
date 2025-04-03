@@ -197,7 +197,6 @@ my-postgres
 We will now define the `my-postgres.yaml` Docker Compose file:
 
 ```yaml
-version: '3.8'
 services:
 
   # Note: /etc/starburst is exposed as ${ETC} to make 
@@ -271,7 +270,6 @@ file we created with a named volume added.
 -----
 
 ```yaml
-version: '3.8'
 services:
 
   trino:

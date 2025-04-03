@@ -43,6 +43,7 @@ Each module has a `readme` associated with it. The list below points to the
 - [`insights`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/insights/readme.md)
 - [`mysql-event-listener`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/mysql-event-listener/readme.md)
 - [`resource-groups`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/resource-groups/readme.md)
+- [`results-cache`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/results-cache/readme.md)
 - [`session-property-manager`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/admin/session-property-manager/readme.md)
 
 ### Catalog Modules
@@ -51,6 +52,7 @@ Each module has a `readme` associated with it. The list below points to the
 - [`db2`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/db2/readme.md)
 - [`delta-lake`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/delta-lake/readme.md)
 - [`elasticsearch`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/elasticsearch/readme.md)
+- [`faker`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/faker/readme.md)
 - [`hive`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/hive/readme.md)
 - [`iceberg`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/iceberg/readme.md)
 - [`mariadb`](https://github.com/jefflester/minitrino/blob/master/src/lib/modules/catalog/mariadb/readme.md)
@@ -424,7 +426,6 @@ module, create a shell script, and then reference the script name in the Compose
 YAML file via the `MINITRINO_BOOTSTRAP` environment variable:
 
 ```yaml
-version: '3.8'
 services:
 
   trino:
